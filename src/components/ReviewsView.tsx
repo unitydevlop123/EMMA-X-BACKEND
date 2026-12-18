@@ -282,7 +282,7 @@ export const ReviewsView: React.FC<ReviewsViewProps> = ({
             : 'No reviews yet. Add a review or open the live website homepage to seed defaults.'}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {reviews.map((rev) => (
             <div
               key={rev.id}

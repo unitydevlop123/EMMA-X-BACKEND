@@ -324,7 +324,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
             : 'No matching reservations found in Firestore.'}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {filtered.map((b) => (
             <div
               key={b.id}

@@ -81,7 +81,7 @@ export const VehicleInventory: React.FC<VehicleInventoryProps> = ({
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {filteredVehicles.map((vehicle) => {
             const displayImg =
               vehicle.imageUrl || (vehicle.images && vehicle.images[0]) || '';
@@ -149,8 +149,8 @@ export const VehicleInventory: React.FC<VehicleInventoryProps> = ({
                 </div>
 
                 {/* Specs row: Seating, Transmission, Fuel */}
-                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100 font-medium">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-100 font-medium">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <div className="flex items-center gap-1">
                       <Users className="w-3.5 h-3.5 text-slate-400" />
                       <span>{vehicle.seats || 5} Seats</span>

@@ -194,7 +194,7 @@ export const AddVehicleForm: React.FC<AddVehicleFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 pb-16 select-none animate-in fade-in duration-150">
+    <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-4 pb-16 select-none animate-in fade-in duration-150">
       {/* 1. Top Blue Management Banner */}
       <div className="bg-[#0052cc] rounded-2xl p-4 sm:p-5 text-white shadow-sm space-y-3">
         <div className="flex items-start justify-between">

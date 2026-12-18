@@ -15,7 +15,7 @@ export const MetricCards: React.FC<MetricCardsProps> = ({
   monthlyVolume = 24850000,
 }) => {
   return (
-    <div className="space-y-2.5">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
       {/* 1. Royal Blue Card - ACTIVE VIP CLIENTS NOW */}
       <div className="bg-[#1b64f2] text-white rounded-xl p-3 sm:p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] select-none">
         <div className="flex justify-between items-center">

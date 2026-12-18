@@ -77,8 +77,9 @@ export const BookingCalendarView: React.FC<BookingCalendarViewProps> = ({
         </div>
       )}
 
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       {/* Calendar Grid */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200/70 shadow-sm space-y-3">
+      <div className="lg:col-span-5 bg-white rounded-2xl p-4 border border-slate-200/70 shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-extrabold text-slate-800 flex items-center gap-2">
             <CalendarIcon className="w-4 h-4 text-[#6366f1]" />
@@ -150,7 +151,7 @@ export const BookingCalendarView: React.FC<BookingCalendarViewProps> = ({
       </div>
 
       {/* Agenda List */}
-      <div className="space-y-2.5">
+      <div className="lg:col-span-7 space-y-2.5">
         <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider">
             {selectedDay ? `Filter Day ${selectedDay}` : 'All Live Reservations'} ({listToRender.length})
@@ -250,6 +251,7 @@ export const BookingCalendarView: React.FC<BookingCalendarViewProps> = ({
             </div>
           ))
         )}
+      </div>
       </div>
     </div>
   );

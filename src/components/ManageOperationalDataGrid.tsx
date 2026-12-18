@@ -130,7 +130,7 @@ export const ManageOperationalDataGrid: React.FC<ManageOperationalDataGridProps>
         MANAGE FLEET OPERATIONAL DATA
       </h3>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {tiles.map((tile) => {
           const Icon = tile.icon;
           return (

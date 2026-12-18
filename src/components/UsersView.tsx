@@ -300,11 +300,11 @@ export const UsersView: React.FC<UsersViewProps> = ({
           </div>
 
           {/* Users List */}
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {loading ? (
-              <div className="p-8 text-center text-xs text-slate-400">Loading live accounts from Firestore...</div>
+              <div className="md:col-span-2 p-8 text-center text-xs text-slate-400">Loading live accounts from Firestore...</div>
             ) : filtered.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400 bg-white rounded-2xl border">
+              <div className="md:col-span-2 p-8 text-center text-xs text-slate-400 bg-white rounded-2xl border">
                 No matching VIP accounts found.
               </div>
             ) : (
@@ -462,9 +462,9 @@ export const UsersView: React.FC<UsersViewProps> = ({
         </>
       ) : (
         /* Subscriptions List */
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {subscriptions.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-400 bg-white rounded-2xl border">
+            <div className="md:col-span-2 p-8 text-center text-xs text-slate-400 bg-white rounded-2xl border">
               No active corporate passes found in Firestore.
             </div>
           ) : (

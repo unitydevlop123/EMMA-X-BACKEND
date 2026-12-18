@@ -263,7 +263,7 @@ export const SubscriptionPlansView: React.FC<SubscriptionPlansViewProps> = ({
           No subscription plans found in Firestore collection subscription_plans.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {plans.map((plan) => {
             const active = plan.isActive !== false;
             return (

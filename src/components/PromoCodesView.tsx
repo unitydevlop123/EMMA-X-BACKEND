@@ -276,7 +276,7 @@ export const PromoCodesView: React.FC<PromoCodesViewProps> = ({
             : 'No promo codes yet. Create a code like EMMAX20 to test live checkout discounts.'}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {promos.map((promo) => (
             <div
               key={promo.id}

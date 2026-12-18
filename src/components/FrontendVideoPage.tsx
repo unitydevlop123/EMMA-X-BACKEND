@@ -377,7 +377,7 @@ export const FrontendVideoPage: React.FC<FrontendVideoPageProps> = ({
           Loading Homepage Watch videos from Firestore...
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {homepageVideos.map((vid, idx) => {
             const posterSrc = getPosterSrc(vid);
             const isActive = vid.isActive !== false;

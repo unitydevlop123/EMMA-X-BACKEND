@@ -244,7 +244,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
           No services found in Firestore collection services.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {services.map((srv) => {
             const active = srv.isActive !== false;
             return (

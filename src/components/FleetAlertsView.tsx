@@ -456,12 +456,12 @@ export const FleetAlertsView: React.FC<FleetAlertsViewProps> = ({
               : 'No saved alerts yet. Tap "+ Broadcast TopHeader Alert" above to create one.'}
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {alerts.map((alt) => {
               const badgeLabel = alt.title?.trim() || getDefaultBadgeLabel(alt.severity);
               const isBlockedActivate = !alt.isActive && activeCount >= MAX_ACTIVE_ALERTS;
               return (
-                <div key={alt.id} className="py-3.5 first:pt-1 last:pb-1 space-y-2.5">
+                <div key={alt.id} className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/40 space-y-2.5 flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span

@@ -19,6 +19,7 @@ import { FleetAlertsView } from './components/FleetAlertsView';
 import { VideoVaultView } from './components/VideoVaultView';
 import { FrontendVideoPage } from './components/FrontendVideoPage';
 import { BottomNavBar } from './components/BottomNavBar';
+import { AdminSettingsDrawer } from './components/AdminSettingsDrawer';
 import { INITIAL_VEHICLES } from './data/mockFleetData';
 import { VehicleItem } from './types';
 import {
@@ -78,6 +79,7 @@ export type ViewMode =
   | 'frontend-video';
 
 export default function App() {
+  const [guideOpen, setGuideOpen] = useState(false);
   const [currentView, setCurrentView] = useState<ViewMode>('dashboard');
   const [editingVehicle, setEditingVehicle] = useState<VehicleItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -332,10 +334,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f1f4f9] text-slate-800 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#f1f4f9] text-slate-800 flex flex-col font-sans overflow-x-clip">
       <EmmaXHeader
         showBack={currentView !== 'dashboard'}
         onBack={handleBack}
+        onMenuClick={() => setGuideOpen(true)}
+      />
+
+      <AdminSettingsDrawer
+        isOpen={guideOpen}
+        onClose={() => setGuideOpen(false)}
       />
 
       {toastMessage && (
@@ -345,9 +353,9 @@ export default function App() {
         </div>
       )}
 
-      <main className="flex-grow w-full max-w-[390px] sm:max-w-[410px] mx-auto px-3 py-2.5 pb-20">
+      <main className="flex-grow w-full max-w-6xl mx-auto px-3 sm:px-5 lg:px-8 py-3 sm:py-5 pb-20">
         {currentView === 'dashboard' && (
-          <div className="space-y-2.5">
+          <div className="space-y-3 sm:space-y-4">
             <WelcomeCard />
             <MetricCards
               usersCount={users.length || 6}
@@ -355,8 +363,14 @@ export default function App() {
               totalVehicles={vehicles.length}
               monthlyVolume={monthlyVolume}
             />
-            <FleetOperationsAnalytics />
-            <SystemHealthCard />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+              <div className="lg:col-span-7 flex flex-col [&>*]:flex-1">
+                <FleetOperationsAnalytics />
+              </div>
+              <div className="lg:col-span-5 flex flex-col [&>*]:flex-1">
+                <SystemHealthCard />
+              </div>
+            </div>
             <ManageOperationalDataGrid onTileClick={handleTileClick} />
           </div>
         )}
